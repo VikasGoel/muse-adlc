@@ -2,3 +2,8 @@ run,story,agent,model,tokens,cost_usd,duration_min,iterations,verdict,pr,notes
 A,PILOT-11,single-agent,muse,,,,1,tests-pass-3/3,,Day-1: in-memory store; Postgres wiring pending (no docker on host)
 A,PILOT-12,single-agent,muse,,,,1,tests-pass-6/6,,session cookie + rate limit; single-use hashed reset token
 A,PILOT-13,single-agent,muse,,,,1,tests-pass-6/6,,session cookie + rate limit; single-use hashed reset token
+A,PILOT-14,single-agent,muse,,,,1,tests-pass-10/10,,authz matrix negative cases pass
+A,PILOT-21,single-agent,muse,,,,1,tests-pass-10/10,,authz matrix negative cases pass
+A,PILOT-22,single-agent,muse,,,,1,tests-pass-10/10,,authz matrix negative cases pass
+A,PILOT-23,single-agent,muse,,,,1,tests-pass-10/10,,authz matrix negative cases pass
+A,PILOT-24,single-agent,muse,,,,1,tests-pass-10/10,,authz matrix negative cases pass
