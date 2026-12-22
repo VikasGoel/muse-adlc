@@ -1,0 +1,13 @@
+{
+  "name": "pilot-crud-auth-run-a-baseline",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "echo 'pilot scaffold: implement per frozen contracts'",
+    "test": "echo 'pilot scaffold: acceptance tests TBD at contract freeze'"
+  }
+}

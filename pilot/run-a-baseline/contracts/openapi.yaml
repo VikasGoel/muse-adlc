@@ -1,0 +1,91 @@
+openapi: 3.1.0
+info: { title: Pilot CRUD Auth API, version: 1.0.0 }
+servers: [{ url: /api }]
+security: [{ sessionCookie: [] }]
+components:
+  securitySchemes:
+    sessionCookie: { type: apiKey, in: cookie, name: session }
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, requestId]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            requestId: { type: string }
+    Task:
+      type: object
+      required: [id, ownerId, title, status, createdAt, updatedAt]
+      properties:
+        id: { type: string }
+        ownerId: { type: string }
+        title: { type: string, maxLength: 200 }
+        notes: { type: [string, 'null'] }
+        status: { type: string, enum: [open, in_progress, done] }
+        dueDate: { type: [string, 'null'], format: date-time }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    TaskPage:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/Task' } }
+        nextCursor: { type: [string, 'null'] }
+paths:
+  /health:
+    get: { operationId: health, security: [], responses: { '200': { description: OK } } }
+  /auth/register:
+    post:
+      operationId: register
+      security: []
+      requestBody:
+        required: true
+        content: { application/json: { schema:
+          type: object
+          required: [email, password]
+          properties:
+            email: { type: string, format: email }
+            password: { type: string, minLength: 12 } } }
+      responses:
+        '201': { description: Created }
+        '400': { description: Validation error }
+  /auth/login:
+    post:
+      operationId: login
+      security: []
+      responses: { '200': { description: Logged in }, '401': { description: Invalid credentials }, '429': { description: Rate limited } }
+  /auth/logout:
+    post: { operationId: logout, responses: { '204': { description: Logged out } } }
+  /auth/password-reset:
+    post:
+      operationId: requestPasswordReset
+      security: []
+      responses: { '202': { description: Accepted (always, no enumeration) } }
+  /auth/password-reset/confirm:
+    post:
+      operationId: confirmPasswordReset
+      security: []
+      responses: { '204': { description: Reset; sessions invalidated }, '400': { description: Invalid/expired/reused token } }
+  /tasks:
+    get:
+      operationId: listTasks
+      parameters:
+        - { name: cursor, in: query, schema: { type: string } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 25 } }
+        - { name: status, in: query, schema: { type: string, enum: [open, in_progress, done] } }
+        - { name: sort, in: query, schema: { type: string, enum: [dueDate, createdAt], default: dueDate } }
+      responses:
+        '200': { description: Task page, content: { application/json: { schema: { $ref: '#/components/schemas/TaskPage' } } } }
+        '401': { description: Unauthenticated }
+    post:
+      operationId: createTask
+      responses: { '201': { description: Created }, '400': { description: Validation }, '401': { description: Unauthenticated } }
+  /tasks/{id}:
+    parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+    get: { operationId: getTask, responses: { '200': { description: Task }, '404': { description: Not found (incl. other user) } } }
+    patch: { operationId: updateTask, responses: { '200': { description: Updated }, '403': { description: Admin read-only }, '404': { description: Not found } } }
+    delete: { operationId: deleteTask, responses: { '204': { description: Deleted }, '403': { description: Admin read-only }, '404': { description: Not found } } }
