@@ -1,2 +1,4 @@
 run,story,agent,model,tokens,cost_usd,duration_min,iterations,verdict,pr,notes
 B,PILOT-11,data+api+qa,muse,,,,1,tests-pass-3/3,,Day-1: split ownership modules; Postgres wiring pending (no docker on host)
+B,PILOT-12,data+api+qa,muse,,,,1,tests-pass-6/6,,session cookie + rate limit; single-use hashed reset token
+B,PILOT-13,data+api+qa,muse,,,,1,tests-pass-6/6,,session cookie + rate limit; single-use hashed reset token

@@ -8,6 +8,9 @@ export interface AuditEvent { event: string; userId: string | null; at: string; 
 export class InMemoryUserStore {
   users = new Map<string, User>();
   audit: AuditEvent[] = [];
+  sessions = new Map<string, { userId: string; expiresAt: number; revoked: boolean }>();
+  resetTokens = new Map<string, { userId: string; expiresAt: number; usedAt: number | null }>();
+  loginAttempts = new Map<string, number[]>();
   findByEmail(email: string) { return this.users.get(email.toLowerCase()); }
   insert(user: User) { this.users.set(user.email, user); }
   log(event: string, userId: string | null) { this.audit.push({ event, userId, at: new Date().toISOString() }); }
