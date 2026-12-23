@@ -23,10 +23,13 @@ export function createApp(store = new InMemoryUserStore(), log: (line: string) =
     const url = new URL(req.url ?? "/", "http://localhost");
     const send = (status: number, body?: unknown, cookie?: string) => {
       res.writeHead(status, { "content-type": "application/json", "x-request-id": requestId,
+        "access-control-allow-origin": "http://localhost:5173", "access-control-allow-credentials": "true",
+        "access-control-allow-headers": "content-type", "access-control-allow-methods": "GET,POST,PATCH,DELETE,OPTIONS",
         ...(cookie ? { "set-cookie": cookie } : {}) });
       res.end(body === undefined ? "" : JSON.stringify(body));
       log(JSON.stringify(scrub({ requestId, method: req.method, path: url.pathname, status })));
     };
+    if (req.method === "OPTIONS") return send(204);
     let raw = "";
     for await (const chunk of req) raw += chunk;
     let body: any = {};
