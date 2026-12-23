@@ -7,3 +7,6 @@ B,PILOT-21,data+api+qa,muse,,,,1,tests-pass-10/10,,authz matrix negative cases p
 B,PILOT-22,data+api+qa,muse,,,,1,tests-pass-10/10,,authz matrix negative cases pass
 B,PILOT-23,data+api+qa,muse,,,,1,tests-pass-10/10,,authz matrix negative cases pass
 B,PILOT-24,data+api+qa,muse,,,,1,tests-pass-10/10,,authz matrix negative cases pass
+B,PILOT-31,data+api+qa,muse,,,,1,tests-pass-11/11,,HTTP layer + health + scrubbed logs + release notes
+B,PILOT-32,data+api+qa,muse,,,,1,tests-pass-11/11,,HTTP layer + health + scrubbed logs + release notes
+B,PILOT-33,data+api+qa,muse,,,,1,tests-pass-11/11,,HTTP layer + health + scrubbed logs + release notes

@@ -7,3 +7,6 @@ A,PILOT-21,single-agent,muse,,,,1,tests-pass-10/10,,authz matrix negative cases 
 A,PILOT-22,single-agent,muse,,,,1,tests-pass-10/10,,authz matrix negative cases pass
 A,PILOT-23,single-agent,muse,,,,1,tests-pass-10/10,,authz matrix negative cases pass
 A,PILOT-24,single-agent,muse,,,,1,tests-pass-10/10,,authz matrix negative cases pass
+A,PILOT-31,single-agent,muse,,,,1,tests-pass-11/11,,HTTP layer + health + scrubbed logs + release notes
+A,PILOT-32,single-agent,muse,,,,1,tests-pass-11/11,,HTTP layer + health + scrubbed logs + release notes
+A,PILOT-33,single-agent,muse,,,,1,tests-pass-11/11,,HTTP layer + health + scrubbed logs + release notes
